@@ -36,7 +36,8 @@ func init() {
 }
 
 func handler(ctx context.Context, req events.APIGatewayProxyRequest) (events.APIGatewayProxyResponse, error) {
-	id := req.QueryStringParameters["id"]
+	// Get ID from path parameters instead of query parameters
+	id := req.PathParameters["id"]
 	var entry Entry
 	if id != "" {
 		// Get entry by ID
